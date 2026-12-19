@@ -1,5 +1,6 @@
 import { FaThLarge, FaBriefcase, FaColumns, FaCog } from "react-icons/fa";
 import cn from "../../utils/cn";
+import { NavLink } from "react-router";
 
 const navItems = [
   { label: "Dashboard", path: "/dashboard", icon: FaThLarge },
@@ -10,21 +11,22 @@ const navItems = [
 const Sidebar = () => {
   const renderedLinks = navItems.map((item) => {
     const Icon = item.icon;
-    const active = item.path === "/dashboard";
     return (
-      <a
-        href={item.path}
+      <NavLink
+        to={item.path}
         key={item.path}
-        className={cn(
-          "flex items-center gap-3 rounded-lg px-4 py-3",
-          active
-            ? "bg-blue-50 text-blue-600"
-            : "text-slate-600 hover:bg-slate-100",
-        )}
+        className={({ isActive }) =>
+          cn(
+            "flex items-center gap-3 rounded-lg px-4 py-3",
+            isActive
+              ? "bg-blue-50 text-blue-600"
+              : "text-slate-600 hover:bg-slate-100",
+          )
+        }
       >
         <Icon />
         {item.label}
-      </a>
+      </NavLink>
     );
   });
 
@@ -37,16 +39,20 @@ const Sidebar = () => {
         <p>CareerTrack</p>
       </div>
       <nav className="flex flex-col gap-2 ">{renderedLinks}</nav>
-      <a
-        href="/settings"
-        className={cn(
-          "flex items-center gap-3 rounded-lg px-4 py-3 mt-auto",
-          "text-slate-600 hover:bg-slate-100",
-        )}
+      <NavLink
+        to="/settings"
+        className={({ isActive }) =>
+          cn(
+            "flex items-center gap-3 rounded-lg px-4 py-3 mt-auto",
+            isActive
+              ? "bg-blue-50 text-blue-600"
+              : "text-slate-600 hover:bg-slate-100",
+          )
+        }
       >
         <FaCog />
         Settings
-      </a>
+      </NavLink>
     </div>
   );
 };
