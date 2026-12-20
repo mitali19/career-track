@@ -47,7 +47,7 @@ const RecentApplications = ({ applications }: RecentApplicationsProps) => {
     );
   });
   return (
-    <div>
+    <div className="mt-8">
       <h1 className="text-lg font-semibold text-slate-800">
         Recent Applications
       </h1>
