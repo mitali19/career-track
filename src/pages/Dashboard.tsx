@@ -2,6 +2,7 @@ import StatCard from "../components/ui/StatCard";
 import RecentApplications, {
   type RecentApplication,
 } from "../components/ui/RecentApplications";
+import RecentActivity, { type Activity } from "../components/ui/RecentActivity";
 
 import { FaBriefcase } from "react-icons/fa";
 import { GrSchedule } from "react-icons/gr";
@@ -21,6 +22,30 @@ const applications: RecentApplication[] = [
     position: "React Developer",
     appliedDate: "12 Dec 2026",
     status: "Applied",
+  },
+];
+
+const activities: Activity[] = [
+  {
+    id: "1",
+    company: "Microsoft",
+    description: "Applied to a company.",
+    date: "19/7/24",
+    type: "Applied",
+  },
+  {
+    id: "2",
+    company: "Nykaa",
+    description: "Interview scheduled.",
+    date: "2/1/21",
+    type: "Interview",
+  },
+  {
+    id: "3",
+    company: "Flipkart",
+    description: "Application rejected.",
+    date: "9/8/25",
+    type: "Rejected",
   },
 ];
 
@@ -59,7 +84,10 @@ const Dashboard = () => {
           color="text-red-500"
         />
       </div>
-      <RecentApplications applications={applications} />
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <RecentApplications applications={applications} />
+        <RecentActivity activities={activities} />
+      </div>
     </div>
   );
 };
