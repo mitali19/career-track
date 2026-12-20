@@ -1,7 +1,29 @@
 import StatCard from "../components/ui/StatCard";
+import RecentApplications, {
+  type RecentApplication,
+} from "../components/ui/RecentApplications";
+
 import { FaBriefcase } from "react-icons/fa";
 import { GrSchedule } from "react-icons/gr";
 import { BsFillEnvelopeCheckFill, BsEnvelopeXFill } from "react-icons/bs";
+
+const applications: RecentApplication[] = [
+  {
+    id: "1",
+    company: "Google",
+    position: "Frontend Developer",
+    appliedDate: "15 Dec 2026",
+    status: "Interview",
+  },
+  {
+    id: "2",
+    company: "Microsoft",
+    position: "React Developer",
+    appliedDate: "12 Dec 2026",
+    status: "Applied",
+  },
+];
+
 const Dashboard = () => {
   return (
     <div>
@@ -37,6 +59,7 @@ const Dashboard = () => {
           color="text-red-500"
         />
       </div>
+      <RecentApplications applications={applications} />
     </div>
   );
 };
