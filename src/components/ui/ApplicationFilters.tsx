@@ -3,13 +3,13 @@ import { FaSearch } from "react-icons/fa";
 const ApplicationFilters = () => {
   return (
     <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-      <div className="flex flex-1 items-center gap-3 bg-white border border-slate-200 rounded-lg px-4 py-3 ">
+      <div className="flex flex-1 min-w-0 items-center gap-3 bg-white border border-slate-200 rounded-lg px-4 py-3">
         <FaSearch className="text-slate-400" />
         <input
           type="text"
-          className="flex-1 outline-none"
+          className="flex-1 min-w-0 outline-none"
           placeholder="Search by company or position..."
-        ></input>
+        />
       </div>
       <div>
         <select
