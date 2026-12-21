@@ -1,5 +1,6 @@
 import { FaPlus } from "react-icons/fa";
 import ApplicationFilters from "../components/ui/ApplicationFilters";
+import ApplicationsTable from "../components/ui/ApplicationsTable";
 
 const MyApplications = () => {
   return (
@@ -17,6 +18,9 @@ const MyApplications = () => {
       </div>
       <div className="mt-6">
         <ApplicationFilters />
+      </div>
+      <div className="mt-6">
+        <ApplicationsTable />
       </div>
     </div>
   );
