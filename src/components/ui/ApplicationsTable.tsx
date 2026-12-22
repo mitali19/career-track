@@ -3,9 +3,13 @@ import type { Application } from "../../types/application";
 
 type ApplicationTableProps = {
   applications: Application[];
+  onDelete: (id: string) => void;
 };
 
-const ApplicationsTable = ({ applications }: ApplicationTableProps) => {
+const ApplicationsTable = ({
+  applications,
+  onDelete,
+}: ApplicationTableProps) => {
   const renderedTableData = applications.map((application) => {
     let statusColor;
     if (application.status === "Applied") {
@@ -46,6 +50,7 @@ const ApplicationsTable = ({ applications }: ApplicationTableProps) => {
               type="button"
               className="text-red-500 hover:text-red-700"
               aria-label={`Delete ${application.company} application`}
+              onClick={() => onDelete(application.id)}
             >
               <FaTrash />
             </button>
