@@ -2,8 +2,18 @@ import { FaPlus } from "react-icons/fa";
 import ApplicationFilters from "../components/ui/ApplicationFilters";
 import ApplicationsTable from "../components/ui/ApplicationsTable";
 import ApplicationForm from "../components/ui/ApplicationForm";
+import type { Application } from "../types/application";
+import { useState } from "react";
 
 const MyApplications = () => {
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [applications, setApplications] = useState<Application[]>([]);
+  const handleCancel = (boolVal: boolean): void => {
+    setIsFormOpen(boolVal);
+  };
+  const handleSave = (formDataVal: Application) => {
+    setApplications((prevApplications) => [...prevApplications, formDataVal]);
+  };
   return (
     <div>
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
@@ -13,7 +23,10 @@ const MyApplications = () => {
             Manage and track all your job applications in one place.
           </p>
         </div>
-        <button className="bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-4 py-2.5 flex gap-2 items-center">
+        <button
+          className="bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-4 py-2.5 flex gap-2 items-center"
+          onClick={() => setIsFormOpen(true)}
+        >
           <FaPlus /> Add Application
         </button>
       </div>
@@ -21,10 +34,12 @@ const MyApplications = () => {
         <ApplicationFilters />
       </div>
       <div className="mt-6">
-        <ApplicationsTable />
+        <ApplicationsTable applications={applications} />
       </div>
       <div className="mt-6">
-        <ApplicationForm />
+        {isFormOpen && (
+          <ApplicationForm onCancel={handleCancel} onSave={handleSave} />
+        )}
       </div>
     </div>
   );

@@ -1,38 +1,11 @@
 import { FaEdit, FaTrash } from "react-icons/fa";
+import type { Application } from "../../types/application";
 
-type Application = {
-  id: string;
-  company: string;
-  position: string;
-  appliedDate: string;
-  status: "Applied" | "Interview" | "Offer" | "Rejected";
+type ApplicationTableProps = {
+  applications: Application[];
 };
 
-const applications: Application[] = [
-  {
-    id: "1",
-    company: "Google",
-    position: "Frontend Developer",
-    appliedDate: "01 Feb 2025",
-    status: "Interview",
-  },
-  {
-    id: "2",
-    company: "Microsoft",
-    position: "React Developer",
-    appliedDate: "02 Mar 2026",
-    status: "Applied",
-  },
-  {
-    id: "3",
-    company: "Amazon",
-    position: "UI Developer",
-    appliedDate: "02 Mar 2026",
-    status: "Offer",
-  },
-];
-
-const ApplicationsTable = () => {
+const ApplicationsTable = ({ applications }: ApplicationTableProps) => {
   const renderedTableData = applications.map((application) => {
     let statusColor;
     if (application.status === "Applied") {
@@ -51,7 +24,7 @@ const ApplicationsTable = () => {
       >
         <td className="px-4 py-4">{application.company}</td>
         <td className="px-4 py-4">{application.position}</td>
-        <td className="px-4 py-4">{application.appliedDate}</td>
+        <td className="px-4 py-4">{application.date}</td>
         <td className="px-4 py-4">
           <span
             className={`px-3 py-1 rounded-full text-xs font-medium ${statusColor}`}
