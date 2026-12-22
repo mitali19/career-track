@@ -9,18 +9,48 @@ const MyApplications = () => {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [applications, setApplications] = useState<Application[]>([]);
 
+  const [editingApplication, setEditingApplication] =
+    useState<Application | null>(null);
+
   const handleCancel = (boolVal: boolean): void => {
     setIsFormOpen(boolVal);
   };
 
   const handleSave = (formDataVal: Application) => {
-    setApplications((prevApplications) => [...prevApplications, formDataVal]);
+    if (editingApplication) {
+      // Update the existing application
+      setApplications((prevApplications) =>
+        prevApplications.map((application) => {
+          if (application.id === formDataVal.id) {
+            return formDataVal;
+          } else {
+            return application;
+          }
+        }),
+      );
+    } else {
+      // Add a new application
+      setApplications((prevApplications) => [...prevApplications, formDataVal]);
+    }
+
+    // Reset edit mode after saving
+    setEditingApplication(null);
   };
 
   const handleDelete = (id: string) => {
     setApplications((prevApplications) =>
       prevApplications.filter((application) => application.id !== id),
     );
+  };
+
+  const handleEdit = (id: string) => {
+    const selectedApplication = applications.find(
+      (application) => application.id === id,
+    );
+    if (selectedApplication) {
+      setEditingApplication(selectedApplication);
+      setIsFormOpen(true);
+    }
   };
 
   return (
@@ -34,7 +64,10 @@ const MyApplications = () => {
         </div>
         <button
           className="bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-4 py-2.5 flex gap-2 items-center"
-          onClick={() => setIsFormOpen(true)}
+          onClick={() => {
+            setEditingApplication(null);
+            setIsFormOpen(true);
+          }}
         >
           <FaPlus /> Add Application
         </button>
@@ -46,11 +79,16 @@ const MyApplications = () => {
         <ApplicationsTable
           applications={applications}
           onDelete={handleDelete}
+          onEdit={handleEdit}
         />
       </div>
       <div className="mt-6">
         {isFormOpen && (
-          <ApplicationForm onCancel={handleCancel} onSave={handleSave} />
+          <ApplicationForm
+            onCancel={handleCancel}
+            onSave={handleSave}
+            application={editingApplication}
+          />
         )}
       </div>
     </div>
