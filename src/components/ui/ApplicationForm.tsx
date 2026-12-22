@@ -1,5 +1,5 @@
-import type { Application } from "../../types/application";
 import { nanoid } from "nanoid";
+import type { Application, ApplicationStatus } from "../../types/application";
 
 type ApplicationFormProps = {
   onCancel: (value: boolean) => void;
@@ -15,13 +15,21 @@ const ApplicationForm = ({ onCancel, onSave }: ApplicationFormProps) => {
     const formData = new FormData(e.currentTarget);
     const data = Object.fromEntries(formData.entries());
     console.log(data);
+
+    const statusVals = ["Applied", "Interview", "Offer", "Rejected"];
+    const status = String(data.status);
+
+    if (!statusVals.includes(status)) {
+      return;
+    }
+
     const newApplication: Application = {
       id: nanoid(),
       company: String(data.company),
       position: String(data.position),
       location: String(data.location),
       date: String(data.date),
-      status: String(data.status),
+      status: status as ApplicationStatus,
       salary: Number(data.salary),
       url: String(data["job-url"]),
       notes: String(data.notes),

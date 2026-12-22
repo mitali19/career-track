@@ -8,12 +8,21 @@ import { useState } from "react";
 const MyApplications = () => {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [applications, setApplications] = useState<Application[]>([]);
+
   const handleCancel = (boolVal: boolean): void => {
     setIsFormOpen(boolVal);
   };
+
   const handleSave = (formDataVal: Application) => {
     setApplications((prevApplications) => [...prevApplications, formDataVal]);
   };
+
+  const handleDelete = (id: string) => {
+    setApplications((prevApplications) =>
+      prevApplications.filter((application) => application.id !== id),
+    );
+  };
+
   return (
     <div>
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
@@ -34,7 +43,10 @@ const MyApplications = () => {
         <ApplicationFilters />
       </div>
       <div className="mt-6">
-        <ApplicationsTable applications={applications} />
+        <ApplicationsTable
+          applications={applications}
+          onDelete={handleDelete}
+        />
       </div>
       <div className="mt-6">
         {isFormOpen && (
