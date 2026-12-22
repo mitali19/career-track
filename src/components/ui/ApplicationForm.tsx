@@ -4,8 +4,13 @@ import type { Application, ApplicationStatus } from "../../types/application";
 type ApplicationFormProps = {
   onCancel: (value: boolean) => void;
   onSave: (application: Application) => void;
+  application?: Application | null;
 };
-const ApplicationForm = ({ onCancel, onSave }: ApplicationFormProps) => {
+const ApplicationForm = ({
+  onCancel,
+  onSave,
+  application,
+}: ApplicationFormProps) => {
   const handleCancelBtn = () => {
     onCancel(false);
   };
@@ -24,7 +29,7 @@ const ApplicationForm = ({ onCancel, onSave }: ApplicationFormProps) => {
     }
 
     const newApplication: Application = {
-      id: nanoid(),
+      id: application?.id ?? nanoid(),
       company: String(data.company),
       position: String(data.position),
       location: String(data.location),
@@ -59,6 +64,7 @@ const ApplicationForm = ({ onCancel, onSave }: ApplicationFormProps) => {
             name="company"
             className="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
             type="text"
+            defaultValue={application?.company ?? ""}
           />
         </div>
         <div className="my-2 flex flex-col gap-2">
@@ -73,6 +79,7 @@ const ApplicationForm = ({ onCancel, onSave }: ApplicationFormProps) => {
             name="position"
             type="text"
             className="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            defaultValue={application?.position ?? ""}
           />
         </div>
         <div className="my-2 flex flex-col gap-2">
@@ -87,6 +94,7 @@ const ApplicationForm = ({ onCancel, onSave }: ApplicationFormProps) => {
             id="location"
             name="location"
             type="text"
+            defaultValue={application?.location ?? ""}
           />
         </div>
         <div className="my-2 flex flex-col gap-2">
@@ -98,6 +106,7 @@ const ApplicationForm = ({ onCancel, onSave }: ApplicationFormProps) => {
             id="date"
             name="date"
             type="date"
+            defaultValue={application?.date ?? ""}
           />
         </div>
         <div className="my-2 flex flex-col gap-2">
@@ -111,6 +120,8 @@ const ApplicationForm = ({ onCancel, onSave }: ApplicationFormProps) => {
             className="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
             id="status"
             name="status"
+            required
+            defaultValue={application?.status ?? ""}
           >
             <option value="">Select Status</option>
             <option value="Applied">Applied</option>
@@ -131,6 +142,7 @@ const ApplicationForm = ({ onCancel, onSave }: ApplicationFormProps) => {
             type="number"
             id="salary"
             name="salary"
+            defaultValue={application?.salary ?? ""}
           />
         </div>
         <div className="my-2 flex flex-col gap-2">
@@ -145,6 +157,7 @@ const ApplicationForm = ({ onCancel, onSave }: ApplicationFormProps) => {
             type="url"
             id="job-url"
             name="job-url"
+            defaultValue={application?.url ?? ""}
           />
         </div>
         <div className="my-2 flex flex-col gap-2 md:col-span-2">
@@ -159,6 +172,7 @@ const ApplicationForm = ({ onCancel, onSave }: ApplicationFormProps) => {
             id="notes"
             name="notes"
             placeholder="Write your notes here..."
+            defaultValue={application?.notes ?? ""}
           />
         </div>
         <div className="flex gap-3 justify-end md:col-span-2">

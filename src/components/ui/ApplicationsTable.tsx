@@ -4,11 +4,13 @@ import type { Application } from "../../types/application";
 type ApplicationTableProps = {
   applications: Application[];
   onDelete: (id: string) => void;
+  onEdit: (id: string) => void;
 };
 
 const ApplicationsTable = ({
   applications,
   onDelete,
+  onEdit,
 }: ApplicationTableProps) => {
   const renderedTableData = applications.map((application) => {
     let statusColor;
@@ -42,6 +44,7 @@ const ApplicationsTable = ({
               type="button"
               className="text-blue-500 hover:text-blue-700"
               aria-label={`Edit ${application.company} application`}
+              onClick={() => onEdit(application.id)}
             >
               <FaEdit />
             </button>
