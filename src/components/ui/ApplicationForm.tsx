@@ -1,10 +1,44 @@
-const ApplicationForm = () => {
+import type { Application } from "../../types/application";
+import { nanoid } from "nanoid";
+
+type ApplicationFormProps = {
+  onCancel: (value: boolean) => void;
+  onSave: (application: Application) => void;
+};
+const ApplicationForm = ({ onCancel, onSave }: ApplicationFormProps) => {
+  const handleCancelBtn = () => {
+    onCancel(false);
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const data = Object.fromEntries(formData.entries());
+    console.log(data);
+    const newApplication: Application = {
+      id: nanoid(),
+      company: String(data.company),
+      position: String(data.position),
+      location: String(data.location),
+      date: String(data.date),
+      status: String(data.status),
+      salary: Number(data.salary),
+      url: String(data["job-url"]),
+      notes: String(data.notes),
+    };
+
+    onSave(newApplication);
+    onCancel(false);
+  };
   return (
     <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
       <h1 className="text-lg font-semibold text-slate-800">
         Add New Application
       </h1>
-      <form className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <form
+        className="grid grid-cols-1 md:grid-cols-2 gap-5"
+        onSubmit={handleSubmit}
+      >
         <div className="my-2 flex flex-col gap-2">
           <label
             className=" text-slate-700 text-sm font-medium"
@@ -123,6 +157,7 @@ const ApplicationForm = () => {
           <button
             type="button"
             className="bg-white border border-slate-300 text-slate-950 rounded-md py-2 px-3 hover:bg-slate-50 transition-colors duration-300 cursor-pointer"
+            onClick={handleCancelBtn}
           >
             Cancel
           </button>
