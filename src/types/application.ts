@@ -11,3 +11,11 @@ export type Application = {
   url: string;
   notes: string;
 };
+
+export type StatusFilter = ApplicationStatus | "all-status";
+
+export type SortOrder =
+  | "newest-first"
+  | "oldest-first"
+  | "company-name-asc"
+  | "company-name-desc";
