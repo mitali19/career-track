@@ -2,15 +2,59 @@ import { FaPlus } from "react-icons/fa";
 import ApplicationFilters from "../components/ui/ApplicationFilters";
 import ApplicationsTable from "../components/ui/ApplicationsTable";
 import ApplicationForm from "../components/ui/ApplicationForm";
-import type { Application } from "../types/application";
+import type {
+  Application,
+  StatusFilter,
+  SortOrder,
+} from "../types/application";
 import { useState } from "react";
 
 const MyApplications = () => {
   const [isFormOpen, setIsFormOpen] = useState(false);
+
   const [applications, setApplications] = useState<Application[]>([]);
 
   const [editingApplication, setEditingApplication] =
     useState<Application | null>(null);
+
+  const [searchTerm, setSearchTerm] = useState<string>("");
+
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all-status");
+
+  const [sortOrder, setSortOrder] = useState<SortOrder>("newest-first");
+
+  const filteredApplications = applications.filter((application) => {
+    const matchesStatus =
+      statusFilter === "all-status" || application.status === statusFilter;
+    const matchesSearch =
+      application.company.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      application.position.toLowerCase().includes(searchTerm.toLowerCase());
+
+    return matchesStatus && matchesSearch;
+  });
+  console.log(
+    filteredApplications.map((app) => ({
+      company: app.company,
+      date: app.date,
+      timestamp: new Date(app.date).getTime(),
+    })),
+  );
+  const sortedApplications = [...filteredApplications].sort((a, b) => {
+    const valueA = a.company;
+    const valueB = b.company;
+    const dateA = new Date(a.date).getTime();
+    const dateB = new Date(b.date).getTime();
+    if (sortOrder === "company-name-asc") {
+      return valueA.localeCompare(valueB);
+    } else if (sortOrder === "company-name-desc") {
+      return valueB.localeCompare(valueA);
+    } else if (sortOrder === "newest-first") {
+      return dateB - dateA;
+    } else if (sortOrder === "oldest-first") {
+      return dateA - dateB;
+    }
+    return 0;
+  });
 
   const handleCancel = (boolVal: boolean): void => {
     setIsFormOpen(boolVal);
@@ -73,11 +117,18 @@ const MyApplications = () => {
         </button>
       </div>
       <div className="mt-6">
-        <ApplicationFilters />
+        <ApplicationFilters
+          searchTerm={searchTerm}
+          onSearchChange={setSearchTerm}
+          statusFilter={statusFilter}
+          onStatusChange={setStatusFilter}
+          sortOrder={sortOrder}
+          onSortChange={setSortOrder}
+        />
       </div>
       <div className="mt-6">
         <ApplicationsTable
-          applications={applications}
+          applications={sortedApplications}
           onDelete={handleDelete}
           onEdit={handleEdit}
         />
