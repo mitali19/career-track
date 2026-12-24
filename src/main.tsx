@@ -6,6 +6,7 @@ import Dashboard from "./pages/Dashboard.tsx";
 import MyApplications from "./pages/MyApplications.tsx";
 import ApplicationBoard from "./pages/ApplicationBoard.tsx";
 import Settings from "./pages/Settings.tsx";
+import { ApplicationProvider } from "./context/ApplicationContext";
 import "./index.css";
 
 const router = createBrowserRouter([
@@ -26,6 +27,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <ApplicationProvider>
+      <RouterProvider router={router} />
+    </ApplicationProvider>
   </StrictMode>,
 );

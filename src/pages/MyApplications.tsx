@@ -8,11 +8,11 @@ import type {
   SortOrder,
 } from "../types/application";
 import { useState } from "react";
+import { useApplications } from "../hooks/useApplications";
 
 const MyApplications = () => {
   const [isFormOpen, setIsFormOpen] = useState(false);
-
-  const [applications, setApplications] = useState<Application[]>([]);
+  const { applications, setApplications } = useApplications();
 
   const [editingApplication, setEditingApplication] =
     useState<Application | null>(null);
@@ -32,13 +32,7 @@ const MyApplications = () => {
 
     return matchesStatus && matchesSearch;
   });
-  console.log(
-    filteredApplications.map((app) => ({
-      company: app.company,
-      date: app.date,
-      timestamp: new Date(app.date).getTime(),
-    })),
-  );
+
   const sortedApplications = [...filteredApplications].sort((a, b) => {
     const valueA = a.company;
     const valueB = b.company;
