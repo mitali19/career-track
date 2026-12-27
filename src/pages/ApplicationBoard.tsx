@@ -10,7 +10,18 @@ const statuses: ApplicationStatus[] = [
 ];
 
 const ApplicationBoard = () => {
-  const { applications } = useApplications();
+  const { applications, setApplications } = useApplications();
+
+  const handleStatusChange = (id: string, newStatus: ApplicationStatus) => {
+    setApplications((prevApplications) =>
+      prevApplications.map((application) => {
+        if (application.id === id) {
+          return { ...application, status: newStatus };
+        }
+        return application;
+      }),
+    );
+  };
 
   const renderedBoardColumns = statuses.map((status) => {
     const filteredApplications = applications.filter(
@@ -21,6 +32,7 @@ const ApplicationBoard = () => {
         key={status}
         title={status}
         applications={filteredApplications}
+        onStatusChange={handleStatusChange}
       ></BoardColumn>
     );
   });
