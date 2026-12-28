@@ -1,0 +1,16 @@
+{
+  "applications": [
+    {
+      "id": "test-1",
+      "company": "Google",
+      "position": "Fullstack Developer",
+      "location": "Pune",
+      "date": "2026-12-28",
+      "status": "Applied",
+      "salary": 800000,
+      "url": "https://example.com",
+      "notes": "Test application"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
