@@ -52,8 +52,24 @@ const ApplicationBoard = () => {
   return (
     <DndContext onDragEnd={handleDragEnd}>
       <div>
-        <h1>Application Board</h1>
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+          <div>
+            <h1 className="text-2xl font-bold text-slate-800">
+              Application Board
+            </h1>
+            <p className="text-sm text-slate-500 mt-1">
+              Track your job applications through every stage.
+            </p>
+          </div>
+
+          <div className="bg-white border border-slate-200 rounded-lg px-4 py-2">
+            <span className="text-sm text-slate-500">Total Applications</span>
+            <span className="ml-2 font-semibold text-slate-800">
+              {applications.length}
+            </span>
+          </div>
+        </div>
+        <div className="flex gap-4 overflow-x-auto pb-4">
           {renderedBoardColumns}
         </div>
       </div>
