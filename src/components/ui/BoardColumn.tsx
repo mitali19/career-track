@@ -16,6 +16,19 @@ const BoardColumn = ({
   const { setNodeRef } = useDroppable({
     id: title,
   });
+
+  let statusColor: string;
+
+  if (title === "Applied") {
+    statusColor = "bg-blue-50 text-blue-700";
+  } else if (title === "Interview") {
+    statusColor = "bg-amber-50 text-amber-700";
+  } else if (title === "Offer") {
+    statusColor = "bg-emerald-50 text-emerald-700";
+  } else {
+    statusColor = "bg-red-50 text-red-700";
+  }
+
   const renderedApplications = applications.map((application) => {
     return (
       <ApplicationCard
@@ -26,12 +39,25 @@ const BoardColumn = ({
     );
   });
   return (
-    <div ref={setNodeRef} className="bg-slate-100 p-4 rounded-xl min-w-80">
-      <h2 className="text-base font-semibold mb-4">{title}</h2>
+    <div
+      ref={setNodeRef}
+      className="bg-slate-50 border border-slate-200 p-4 rounded-xl min-w-72 shrink-0"
+    >
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="text-sm font-semibold text-slate-800">{title}</h2>
+
+        <span
+          className={`px-2.5 py-1 rounded-full text-xs font-semibold ${statusColor}`}
+        >
+          {applications.length}
+        </span>
+      </div>
       {applications.length > 0 ? (
         <div className="flex flex-col gap-3">{renderedApplications}</div>
       ) : (
-        <p>No applications yet.</p>
+        <p className="text-sm text-slate-400 text-center py-8">
+          No applications yet
+        </p>
       )}
     </div>
   );
