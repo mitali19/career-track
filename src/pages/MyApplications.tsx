@@ -12,7 +12,12 @@ import { useApplications } from "../hooks/useApplications";
 
 const MyApplications = () => {
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const { applications, setApplications } = useApplications();
+  const {
+    applications,
+    createApplication,
+    editApplication,
+    removeApplication,
+  } = useApplications();
 
   const [editingApplication, setEditingApplication] =
     useState<Application | null>(null);
@@ -54,31 +59,18 @@ const MyApplications = () => {
     setIsFormOpen(boolVal);
   };
 
-  const handleSave = (formDataVal: Application) => {
+  const handleSave = async (formDataVal: Application) => {
     if (editingApplication) {
-      // Update the existing application
-      setApplications((prevApplications) =>
-        prevApplications.map((application) => {
-          if (application.id === formDataVal.id) {
-            return formDataVal;
-          } else {
-            return application;
-          }
-        }),
-      );
+      await editApplication(formDataVal);
     } else {
-      // Add a new application
-      setApplications((prevApplications) => [...prevApplications, formDataVal]);
+      await createApplication(formDataVal);
     }
 
-    // Reset edit mode after saving
     setEditingApplication(null);
   };
 
-  const handleDelete = (id: string) => {
-    setApplications((prevApplications) =>
-      prevApplications.filter((application) => application.id !== id),
-    );
+  const handleDelete = async (id: string) => {
+    await removeApplication(id);
   };
 
   const handleEdit = (id: string) => {
