@@ -10,6 +10,17 @@
       "salary": 800000,
       "url": "https://example.com",
       "notes": "Test application"
+    },
+    {
+      "id": "F3K4lJrTg0U",
+      "company": "Microsoft",
+      "position": "React developer",
+      "location": "Pune",
+      "date": "2027-01-15",
+      "status": "Offer",
+      "salary": 222222222,
+      "url": "",
+      "notes": ""
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
