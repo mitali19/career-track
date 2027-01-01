@@ -1,55 +1,65 @@
 import StatCard from "../components/ui/StatCard";
-import RecentApplications, {
-  type RecentApplication,
-} from "../components/ui/RecentApplications";
-import RecentActivity, { type Activity } from "../components/ui/RecentActivity";
-
+import RecentApplications from "../components/ui/RecentApplications";
+import RecentActivity from "../components/ui/RecentActivity";
 import { FaBriefcase } from "react-icons/fa";
 import { GrSchedule } from "react-icons/gr";
 import { BsFillEnvelopeCheckFill, BsEnvelopeXFill } from "react-icons/bs";
-
-const applications: RecentApplication[] = [
-  {
-    id: "1",
-    company: "Google",
-    position: "Frontend Developer",
-    appliedDate: "15 Dec 2026",
-    status: "Interview",
-  },
-  {
-    id: "2",
-    company: "Microsoft",
-    position: "React Developer",
-    appliedDate: "12 Dec 2026",
-    status: "Applied",
-  },
-];
-
-const activities: Activity[] = [
-  {
-    id: "1",
-    company: "Microsoft",
-    description: "Applied to a company.",
-    date: "19/7/24",
-    type: "Applied",
-  },
-  {
-    id: "2",
-    company: "Nykaa",
-    description: "Interview scheduled.",
-    date: "2/1/21",
-    type: "Interview",
-  },
-  {
-    id: "3",
-    company: "Flipkart",
-    description: "Application rejected.",
-    date: "9/8/25",
-    type: "Rejected",
-  },
-];
+import { useApplications } from "../hooks/useApplications";
 
 const Dashboard = () => {
+  const { applications } = useApplications();
+  const activities = applications.map((application) => {
+    let description = "";
+
+    switch (application.status) {
+      case "Applied":
+        description = "Application submitted.";
+        break;
+
+      case "Interview":
+        description = "Interview stage.";
+        break;
+
+      case "Offer":
+        description = "Offer received.";
+        break;
+
+      case "Rejected":
+        description = "Application rejected.";
+        break;
+    }
+
+    return {
+      id: application.id,
+      company: application.company,
+      date: application.date,
+      type: application.status,
+      description,
+    };
+  });
+  const recentApplications = [...applications]
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    .slice(0, 5)
+    .map((application) => {
+      return {
+        id: application.id,
+        company: application.company,
+        date: application.date,
+        type: application.status,
+      };
+    });
+
+  const totalApplications = applications.length;
+  const interviews = applications.filter(
+    (application) => application.status === "Interview",
+  ).length;
+  const offers = applications.filter(
+    (application) => application.status === "Offer",
+  ).length;
+  const rejections = applications.filter(
+    (application) => application.status === "Rejected",
+  ).length;
+
   return (
     <div>
       <div className="mb-6">
@@ -61,31 +71,31 @@ const Dashboard = () => {
       <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
         <StatCard
           title="Total Applications"
-          value={24}
+          value={totalApplications}
           icon={FaBriefcase}
           color="text-blue-500"
         />
         <StatCard
           title="Interviews Scheduled"
-          value={12}
+          value={interviews}
           icon={GrSchedule}
           color="text-amber-600"
         />
         <StatCard
           title="Offers Received"
-          value={3}
+          value={offers}
           icon={BsFillEnvelopeCheckFill}
           color="text-emerald-500"
         />
         <StatCard
           title="Applications Rejected"
-          value={8}
+          value={rejections}
           icon={BsEnvelopeXFill}
           color="text-red-500"
         />
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <RecentApplications applications={applications} />
+        <RecentApplications applications={recentApplications} />
         <RecentActivity activities={activities} />
       </div>
     </div>

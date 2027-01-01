@@ -12,17 +12,18 @@ const statuses: ApplicationStatus[] = [
 ];
 
 const ApplicationBoard = () => {
-  const { applications, setApplications } = useApplications();
+  const { applications, editApplication } = useApplications();
 
-  const handleStatusChange = (id: string, newStatus: ApplicationStatus) => {
-    setApplications((prevApplications) =>
-      prevApplications.map((application) => {
-        if (application.id === id) {
-          return { ...application, status: newStatus };
-        }
-        return application;
-      }),
+  const handleStatusChange = async (
+    id: string,
+    newStatus: ApplicationStatus,
+  ) => {
+    const existingApplication = applications.find(
+      (application) => application.id === id,
     );
+    if (!existingApplication) return;
+    const updatedApplication = { ...existingApplication, status: newStatus };
+    await editApplication(updatedApplication);
   };
 
   const renderedBoardColumns = statuses.map((status) => {
